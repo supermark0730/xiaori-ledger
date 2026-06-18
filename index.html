@@ -46,7 +46,8 @@
 
 <script>
   // 正式 App 網址（access=ANYONE 的部署）
-  var APP = 'https://script.google.com/macros/s/AKfycbyo9o_TL38BPUBC8EYFlhgxdbQsEW-S2Q44ND5TjWzVlyhy4OjCElGzMXAJcnbEVUL78Q/exec';
+  // authuser 指定用公司帳號開啟，省去每次手動切帳號（前提：該帳號已在 Safari 登入過）
+  var APP = 'https://script.google.com/macros/s/AKfycbyo9o_TL38BPUBC8EYFlhgxdbQsEW-S2Q44ND5TjWzVlyhy4OjCElGzMXAJcnbEVUL78Q/exec?authuser=markchang@hibihatto.com';
 
   var goBtn = document.getElementById('go');
   goBtn.href = APP;
