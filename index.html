@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小日帳本</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1E93B4">
+
+<!-- iOS「加到主畫面」設定 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="小日帳本">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+
+<style>
+  html,body{margin:0;height:100%}
+  body{
+    background:#1E93B4;color:#fff;
+    font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px;box-sizing:border-box;
+  }
+  .icon{width:104px;height:104px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  h1{font-size:22px;margin:18px 0 6px;font-weight:800;letter-spacing:1px}
+  .sub{font-size:14px;opacity:.85;margin:0 0 26px}
+  .spin{width:30px;height:30px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:r 1s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  .btn{margin-top:26px;display:none;background:#fff;color:#1E93B4;text-decoration:none;
+       padding:14px 30px;border-radius:12px;font-size:16px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .tip{margin-top:18px;font-size:12px;opacity:.7;max-width:280px;line-height:1.7}
+</style>
+</head>
+<body>
+  <img class="icon" src="icon-512.png" alt="小日帳本">
+  <h1>小日帳本</h1>
+  <p class="sub">順手多一點　生活好一點</p>
+  <div class="spin"></div>
+  <a class="btn" id="go" href="#">進入小日帳本 ›</a>
+  <p class="tip" id="tip"></p>
+
+<script>
+  // 正式 App 網址（access=ANYONE 的部署）
+  var APP = 'https://script.google.com/macros/s/AKfycbyo9o_TL38BPUBC8EYFlhgxdbQsEW-S2Q44ND5TjWzVlyhy4OjCElGzMXAJcnbEVUL78Q/exec';
+
+  var goBtn = document.getElementById('go');
+  goBtn.href = APP;
+
+  // 自動前往；若被瀏覽器擋住或太慢，顯示手動按鈕備援
+  function showManual(){
+    document.querySelector('.spin').style.display='none';
+    goBtn.style.display='inline-block';
+    document.getElementById('tip').textContent='若沒有自動開啟，請點上方按鈕。';
+  }
+  setTimeout(showManual, 2500);
+
+  // 進場直接導向 App（用系統登入狀態，避免 iframe 內登入被擋）
+  try { location.replace(APP); } catch(e){ showManual(); }
+</script>
+</body>
+</html>
