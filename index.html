@@ -50,15 +50,22 @@
   goBtn.href = APP;
 
   // 自動前往；若被瀏覽器擋住或太慢，顯示手動按鈕備援
-  function showManual(){
+  function showManual(msg){
     document.querySelector('.spin').style.display='none';
     goBtn.style.display='inline-block';
-    document.getElementById('tip').textContent='若沒有自動開啟，請點上方按鈕。';
+    document.getElementById('tip').innerHTML = msg || '';
   }
-  setTimeout(showManual, 2500);
 
-  // 進場直接導向 App（用系統登入狀態，避免 iframe 內登入被擋）
-  try { location.replace(APP); } catch(e){ showManual(); }
+  // 是否從「主畫面圖示」以 App 模式開啟
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+
+  if (standalone) {
+    // 從桌面圖示開 → 直接進入 App（用系統登入狀態，避免 iframe 內登入被擋）
+    try { location.replace(APP); } catch(e){ showManual('請點上方按鈕進入。'); }
+  } else {
+    // 在瀏覽器中開 → 停在殼頁，引導「加到主畫面」
+    showManual('把這頁「加入主畫面」，桌面就會出現小日帳本圖示。<br>或直接點上方按鈕進入。');
+  }
 </script>
 </body>
 </html>
